@@ -39,6 +39,8 @@ MACRO_META = {
 DEFAULT_WATCHLIST = [
     {"symbol": "GOOGL", "display": "알파벳 Class A", "short": "GOOGL", "exchange": "나스닥", "currency": "USD", "market": "US"},
     {"symbol": "QQQ", "display": "나스닥100 (QQQ)", "short": "QQQ", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "QQQM", "display": "나스닥100 (QQQM)", "short": "QQQM", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "VOO", "display": "뱅가드 S&P500 (VOO)", "short": "VOO", "exchange": "NYSE", "currency": "USD", "market": "US"},
     {"symbol": "SPY", "display": "S&P500 (SPY)", "short": "SPY", "exchange": "NYSE", "currency": "USD", "market": "US"},
     {"symbol": "SCHD", "display": "슈드 (SCHD)", "short": "SCHD", "exchange": "NYSE", "currency": "USD", "market": "US"},
     {"symbol": "NVDA", "display": "엔비디아", "short": "NVDA", "exchange": "나스닥", "currency": "USD", "market": "US"},
@@ -51,6 +53,8 @@ DEFAULT_WATCHLIST = [
     {"symbol": "000660.KS", "display": "SK하이닉스", "short": "SK하이닉스", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "229200.KS", "display": "KODEX 코스닥150", "short": "KODEX 코스닥150", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "069500.KS", "display": "KODEX 200", "short": "KODEX 200", "exchange": "코스피", "currency": "KRW", "market": "KR"},
+    {"symbol": "360750.KS", "display": "TIGER 미국S&P500", "short": "TIGER 미국S&P500", "exchange": "코스피", "currency": "KRW", "market": "KR"},
+    {"symbol": "133690.KS", "display": "TIGER 미국나스닥100", "short": "TIGER 미국나스닥100", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "005380.KS", "display": "현대차", "short": "현대차", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "000270.KS", "display": "기아", "short": "기아", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "035420.KS", "display": "NAVER", "short": "NAVER", "exchange": "코스피", "currency": "KRW", "market": "KR"},
