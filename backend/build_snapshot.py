@@ -85,11 +85,17 @@ def build_snapshot() -> Dict:
         fg["source"] = fm["source"]
         fear_greed[key] = fg
 
-    print("[3/4] 거래량 상위 종목(미장 5 + 국장 5) 유동 수집 및 기술적 분석 중...")
+    print("[3/4] 기본 인기 종목 + 거래량 상위 종목(미장 5 + 국장 5) 수집 및 기술적 분석 중...")
     dynamic_list = fetch_dynamic_top_volume(us_count=5, kr_count=5)
+    seen_syms = set()
+    combined_list = []
+    for meta in list(DEFAULT_WATCHLIST) + list(dynamic_list):
+        if meta["symbol"] not in seen_syms:
+            seen_syms.add(meta["symbol"])
+            combined_list.append(meta)
     symbols_out = {}
     watchlist_out = []
-    for meta in dynamic_list:
+    for meta in combined_list:
         sym = meta["symbol"]
         try:
             d_chart = fetch_chart(sym, interval="1d", range_str="2y")
