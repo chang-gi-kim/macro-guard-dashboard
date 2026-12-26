@@ -25,6 +25,7 @@ from fetcher import (
     INDICES_META,
     MACRO_META,
     fetch_chart,
+    fetch_dynamic_top_volume,
 )
 from indicators import compute_fear_greed
 from rule_engine import analyze_symbol, evaluate_macro_guard
@@ -84,10 +85,11 @@ def build_snapshot() -> Dict:
         fg["source"] = fm["source"]
         fear_greed[key] = fg
 
-    print("[3/4] 관심종목 8개 기술적 분석 및 스코어카드 생성 중...")
+    print("[3/4] 거래량 상위 종목(미장 5 + 국장 5) 유동 수집 및 기술적 분석 중...")
+    dynamic_list = fetch_dynamic_top_volume(us_count=5, kr_count=5)
     symbols_out = {}
     watchlist_out = []
-    for meta in DEFAULT_WATCHLIST:
+    for meta in dynamic_list:
         sym = meta["symbol"]
         try:
             d_chart = fetch_chart(sym, interval="1d", range_str="2y")
@@ -115,11 +117,11 @@ def build_snapshot() -> Dict:
         "schema_version": "1.0",
         "updated_at_kst": now_str,
         "updated_date": now_str[:10],
-        "source_note": "Yahoo Finance v8 실시간/지연 일봉·주봉 (참고용 · 투자 권유 아님)",
+        "source_note": "Yahoo Finance v8 + Naver 거래량 TOP5 유동 연동 (참고용 · 투자 권유 아님)",
         "indices": indices_out,
         "macro": macro_guard,
         "fear_greed": fear_greed,
-        "default_symbol": DEFAULT_WATCHLIST[0]["symbol"] if DEFAULT_WATCHLIST[0]["symbol"] in symbols_out else next(iter(symbols_out.keys()), ""),
+        "default_symbol": next(iter(symbols_out.keys()), ""),
         "watchlist": watchlist_out,
         "symbols": symbols_out,
     }

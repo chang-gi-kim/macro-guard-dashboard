@@ -202,3 +202,71 @@ def normalize_user_ticker(raw: str) -> Tuple[str, Dict]:
         "currency": "KRW" if is_kr else "USD",
         "market": "KR" if is_kr else "US",
     }
+
+
+def fetch_dynamic_top_volume(us_count: int = 5, kr_count: int = 5) -> List[Dict]:
+    """미국(Yahoo most_actives) + 국내 코스피(Naver quantTop) 거래량 상위 종목을 유동적으로 수집."""
+    out: List[Dict] = []
+
+    # 1) 미국 거래량 상위
+    try:
+        r_us = _SESSION.get(
+            "https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved"
+            "?formatted=false&scrIds=most_actives&count=20",
+            timeout=10,
+        )
+        if r_us.status_code == 200:
+            quotes = (r_us.json().get("finance", {}).get("result") or [{}])[0].get("quotes") or []
+            added_us = 0
+            for q in quotes:
+                sym = (q.get("symbol") or "").strip().upper()
+                if not sym or "^" in sym or "=" in sym:
+                    continue
+                name = q.get("shortName") or q.get("longName") or sym
+                out.append({
+                    "symbol": sym,
+                    "display": name,
+                    "short": f"🔥{sym}",
+                    "exchange": "미장 거래량TOP",
+                    "currency": "USD",
+                    "market": "US",
+                })
+                added_us += 1
+                if added_us >= us_count:
+                    break
+    except Exception:
+        pass
+
+    # 2) 국내 코스피 거래량 상위 (ETF/인버스/레버리지 제외 일반주 우선)
+    try:
+        r_kr = _SESSION.get(
+            "https://m.stock.naver.com/api/stocks/quantTop/KOSPI?page=1&pageSize=40",
+            timeout=10,
+        )
+        if r_kr.status_code == 200:
+            stocks = r_kr.json().get("stocks") or []
+            skip_kw = ("KODEX", "TIGER", "KBSTAR", "RISE", "ACE", "SOL", "HANARO", "PLUS", "인버스", "레버리지", "선물", "ETN", "스팩")
+            added_kr = 0
+            for st in stocks:
+                code = (st.get("itemCode") or "").strip()
+                name = (st.get("stockName") or "").strip()
+                if not code or not code.isdigit() or len(code) != 6:
+                    continue
+                if any(kw in name.upper() for kw in skip_kw):
+                    continue
+                out.append({
+                    "symbol": f"{code}.KS",
+                    "display": name,
+                    "short": f"🔥{name}",
+                    "exchange": "국장 거래량TOP",
+                    "currency": "KRW",
+                    "market": "KR",
+                })
+                added_kr += 1
+                if added_kr >= kr_count:
+                    break
+    except Exception:
+        pass
+
+    return out if out else list(DEFAULT_WATCHLIST)
+
