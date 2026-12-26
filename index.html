@@ -1542,13 +1542,31 @@ function clearServerUrl() {
 }
 
 async function manualRefresh() {
-  const base = state.serverUrl || (location.protocol.startsWith("http") ? location.origin : "");
+  const isGhPages = location.hostname.endsWith("github.io");
+  const base = state.serverUrl || (location.protocol.startsWith("http") && !isGhPages ? location.origin : "");
+  const lbl = document.getElementById("refresh-label");
+  lbl.textContent = "갱신중…";
+  if (!base && isGhPages) {
+    try {
+      const r = await fetch(`./data/latest_snapshot.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      state.snap = data;
+      state.liveConnected = true;
+      renderAll();
+      showToast(`최신 데이터 동기화 완료 (${data.updated_at_kst.slice(11, 19)})`);
+    } catch (e) {
+      showToast("최신 스냅샷을 불러오지 못했습니다.");
+    } finally {
+      lbl.textContent = "새로고침";
+    }
+    return;
+  }
   if (!base) {
+    lbl.textContent = "새로고침";
     showToast("오프라인 내장 스냅샷입니다. 실시간 갱신은 [초보 가이드]에서 서버 연결해 주세요.");
     return;
   }
-  const lbl = document.getElementById("refresh-label");
-  lbl.textContent = "갱신중…";
   try {
     const res = await fetch(`${base}/api/refresh`, { method: "POST" });
     if (!res.ok) throw new Error("HTTP " + res.status);
