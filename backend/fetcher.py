@@ -49,6 +49,18 @@ DEFAULT_WATCHLIST = [
     {"symbol": "MSFT", "display": "마이크로소프트", "short": "MSFT", "exchange": "나스닥", "currency": "USD", "market": "US"},
     {"symbol": "AMZN", "display": "아마존", "short": "AMZN", "exchange": "나스닥", "currency": "USD", "market": "US"},
     {"symbol": "META", "display": "메타", "short": "META", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "TQQQ", "display": "나스닥 3배 (TQQQ)", "short": "TQQQ", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "SQQQ", "display": "나스닥 3배 인버스 (SQQQ)", "short": "SQQQ", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "SOXL", "display": "반도체 3배 (SOXL)", "short": "SOXL", "exchange": "NYSE", "currency": "USD", "market": "US"},
+    {"symbol": "SOXS", "display": "반도체 3배 인버스 (SOXS)", "short": "SOXS", "exchange": "NYSE", "currency": "USD", "market": "US"},
+    {"symbol": "UPRO", "display": "S&P500 3배 (UPRO)", "short": "UPRO", "exchange": "NYSE", "currency": "USD", "market": "US"},
+    {"symbol": "TSLL", "display": "테슬라 2배 (TSLL)", "short": "TSLL", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "PLTR", "display": "팔란티어 (PLTR)", "short": "PLTR", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "AVGO", "display": "브로드컴 (AVGO)", "short": "AVGO", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "AMD", "display": "AMD", "short": "AMD", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "IONQ", "display": "아이온큐 (IONQ)", "short": "IONQ", "exchange": "NYSE", "currency": "USD", "market": "US"},
+    {"symbol": "COIN", "display": "코인베이스 (COIN)", "short": "COIN", "exchange": "나스닥", "currency": "USD", "market": "US"},
+    {"symbol": "MSTR", "display": "스트래티지 (MSTR)", "short": "MSTR", "exchange": "나스닥", "currency": "USD", "market": "US"},
     {"symbol": "005930.KS", "display": "삼성전자", "short": "삼성전자", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "000660.KS", "display": "SK하이닉스", "short": "SK하이닉스", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "229200.KS", "display": "KODEX 코스닥150", "short": "KODEX 코스닥150", "exchange": "코스피", "currency": "KRW", "market": "KR"},
@@ -63,6 +75,9 @@ DEFAULT_WATCHLIST = [
     {"symbol": "005490.KS", "display": "POSCO홀딩스", "short": "POSCO홀딩스", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "373220.KS", "display": "LG에너지솔루션", "short": "LG에너지솔루션", "exchange": "코스피", "currency": "KRW", "market": "KR"},
     {"symbol": "105560.KS", "display": "KB금융", "short": "KB금융", "exchange": "코스피", "currency": "KRW", "market": "KR"},
+    {"symbol": "122630.KS", "display": "KODEX 레버리지", "short": "KODEX 레버리지", "exchange": "코스피", "currency": "KRW", "market": "KR"},
+    {"symbol": "252670.KS", "display": "KODEX 200선물인버스2X (곱버스)", "short": "곱버스", "exchange": "코스피", "currency": "KRW", "market": "KR"},
+    {"symbol": "042700.KS", "display": "한미반도체", "short": "한미반도체", "exchange": "코스피", "currency": "KRW", "market": "KR"},
 ]
 
 FEAR_GREED_MARKETS = [
